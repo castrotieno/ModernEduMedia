@@ -72,3 +72,10 @@ Theme: the chalk-and-graph-paper look (teal board, chalk yellow, pencil red, Bri
 
 ## Earlier versions
 v4: foreign-key repair for submissions and quiz attempts. v3: attempt limits, timed quizzes, mark-as-done progress. v2: editing, security hardening, blog and inbox upgrades.
+
+## v7 upgrade
+- **Schema:** run `supabase/upgrade_v7.sql` (or the full `schema.sql`) in the Supabase SQL editor. It is idempotent: adds `blogs.views`, the `increment_blog_views` function and performance indexes without touching existing data.
+- **All pages:** dark mode (remembers choice), skip-link, back-to-top, offline notice, scroll reveal, print styles.
+- **All tables (dashboards/admin):** search, click-to-sort, row count and CSV export.
+- **Blog:** article view counter. Press Ctrl+/ to focus search.
+- Removed stale duplicate root-level JS/CSS files (pages use `assets/`).
